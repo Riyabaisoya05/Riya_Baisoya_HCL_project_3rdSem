@@ -1,4 +1,4 @@
 rule,flagged_transactions,labelled_fraud,fraud_share_in_rule_flags
 High amount,213,213,1.0
-Velocity >=3 / 10m,155,100,0.6452
+Velocity >=3 / 10m,1296,168,0.1296
 Foreign high value,384,383,0.9974
