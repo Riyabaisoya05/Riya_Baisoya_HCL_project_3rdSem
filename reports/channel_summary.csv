@@ -1,0 +1,5 @@
+channel,transactions,flagged,labelled_fraud,flag_rate_pct
+ATM,3098,143,157,4.62
+Contactless,2964,0,0,0.0
+Online,3299,302,368,9.15
+POS,3004,56,0,1.86

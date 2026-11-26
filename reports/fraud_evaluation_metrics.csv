@@ -1,0 +1,10 @@
+metric,value
+True Positive,445.0
+False Positive,56.0
+False Negative,80.0
+True Negative,11784.0
+Precision,0.8882
+Recall,0.8476
+F1 Score,0.8674
+Fraud prevalence,0.0425
+Flag rate,0.0405

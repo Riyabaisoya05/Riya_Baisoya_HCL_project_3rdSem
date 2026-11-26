@@ -1,0 +1,19 @@
+erDiagram
+    CARD ||--o{ CARD_TRANSACTION : makes
+    MERCHANT ||--o{ CARD_TRANSACTION : receives
+    CARD {
+      varchar2 card_id PK
+    }
+    MERCHANT {
+      varchar2 merchant_id PK
+    }
+    CARD_TRANSACTION {
+      varchar2 transaction_id PK
+      varchar2 card_id FK
+      varchar2 merchant_id FK
+      timestamp transaction_timestamp
+      number amount
+      varchar2 country
+      varchar2 channel
+      number is_fraud
+    }

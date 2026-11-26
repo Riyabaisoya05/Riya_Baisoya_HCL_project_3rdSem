@@ -1,0 +1,3 @@
+Raw rows: 12383\n\nExact duplicate rows: 18\n\nDuplicate transaction IDs: 18\n\nMissing timestamps: 0\n\nMissing amounts: 0\n\nNon-positive amounts: 0\n\nFraud label distribution:\nis_fraud
+0    11857
+1      526

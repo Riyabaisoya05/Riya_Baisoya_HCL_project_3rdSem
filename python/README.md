@@ -1,0 +1,1 @@
+Run `python python/analyse_fraud.py` from the project root. Outputs include rule flags, precision/recall/F1, confusion counts, rule summary and midnight-edge audit.
