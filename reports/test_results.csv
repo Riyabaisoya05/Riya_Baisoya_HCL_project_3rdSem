@@ -1,0 +1,6 @@
+test_case,status,message
+test_every_fact_row_matches_a_dimension,PASS,Test passed
+test_no_duplicate_keys,PASS,Test passed
+test_no_missing_required_fields,PASS,Test passed
+test_python_totals_match_sql_totals,PASS,Test passed
+test_valid_value_ranges,PASS,Test passed

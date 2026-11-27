@@ -1,22 +1,24 @@
-Transactions = DISTINCTCOUNT(vw_fraud_rule_flags[TRANSACTION_ID])
+// KPIs for data/clean/fact_transaction.csv.
 
-Fraud Labels = SUM(vw_fraud_rule_flags[IS_FRAUD])
+// Counts filtered transaction rows.
+Transactions =
+COUNTROWS ( 'fact_transaction' )
 
-Flagged Transactions = SUM(vw_fraud_rule_flags[IS_FLAGGED])
+// Counts transactions labelled as fraud in the current filter context.
+Fraud Transactions =
+CALCULATE (
+    [Transactions],
+    'fact_transaction'[is_fraud] = 1
+)
 
-True Positives =
-CALCULATE([Transactions], vw_fraud_rule_flags[IS_FLAGGED]=1, vw_fraud_rule_flags[IS_FRAUD]=1)
+// Returns labelled fraud as a percentage of all filtered transactions.
+Fraud Prevalence % =
+DIVIDE (
+    [Fraud Transactions],
+    [Transactions],
+    0
+)
 
-False Positives =
-CALCULATE([Transactions], vw_fraud_rule_flags[IS_FLAGGED]=1, vw_fraud_rule_flags[IS_FRAUD]=0)
-
-False Negatives =
-CALCULATE([Transactions], vw_fraud_rule_flags[IS_FLAGGED]=0, vw_fraud_rule_flags[IS_FRAUD]=1)
-
-Precision = DIVIDE([True Positives], [True Positives]+[False Positives], 0)
-
-Recall = DIVIDE([True Positives], [True Positives]+[False Negatives], 0)
-
-Flag Rate % = DIVIDE([Flagged Transactions], [Transactions], 0)
-
-Fraud Prevalence % = DIVIDE([Fraud Labels], [Transactions], 0)
+// Sums the amount of filtered transactions.
+Total Transaction Amount =
+SUM ( 'fact_transaction'[amount] )
